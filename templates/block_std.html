@@ -9,9 +9,13 @@
 <a href="/add_kor_std/{{ res.ID }}" class="button"><button>добавить в избранное</button></a>
 <a href="/wriitenchat/{{ kok }}" class="button"><button>написать</button></a>
 <h1>портфолио проектов</h1>
+{% if res=="у этого пользователя нету проектов в портфолио" %}
+<h1>у этого пользователя нету проектов в портфолио</h1>
+{% else %}
 {% for i in res %}
 <a class="link" href="/project/{{ i.ID }}">
     <h1>{{ i.Name }}</h1>
 </a>
 {% endfor %}
+{% endif %}
 {% endblock %}

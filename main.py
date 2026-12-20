@@ -114,6 +114,8 @@ async def read_root(request: Request, id : int):
     res, url, name, wordek, kok = get_blocks_def_def(id)
     print(res)
     if res != False:
+        if res == None:
+            res = "у этого пользователя нету проектов в портфолио"
         return templates.TemplateResponse(request=request, name="block_std.html", context={"res" : res, "url" : url, "name" : name, "worker" : wordek, "kok":kok})
 
 @app.get("/add_kor_std/{id}", response_class=HTMLResponse)
