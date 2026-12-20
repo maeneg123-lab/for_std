@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}комплектация{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="index_page">
+        <main>
+            {% block content %}
+            <!-- Сюда дочерние шаблоны будут вставлять свой код -->
+            {% endblock %}
+        </main>
+        <div class="unbord">
+            <h3>© 2026 Найди стажера</h3>
+        </div>
+    </div>
+</body>
+</html>

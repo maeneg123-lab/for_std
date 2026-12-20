@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}авторизация{% endblock %}
+
+{% block content %}
+<h1>регистрация</h1>
+<h1>{{ res }}</h1>
+<form action="/registerdef" method="post">
+    <select name="amount">
+        <option value="" disabled selected>как войти? (ищу работу/ищу стажера)</option>
+        <option value="std">я стаждер</option>
+        <option value="find">я ищу стажера</option>
+    </select>
+    <input type="text" name="name" placeholder="введите имя" required>
+    <input type="text" name="password" placeholder="введите пороль" required>
+    <input type="text" name="url" placeholder="введите ссылку на фото профиля" required>
+    <input type="text" name="worker" placeholder="введите вашу специальность" required>
+    <button type="submit">войти</button>
+</form>
+<a class="button" href="/"><button>назад</button></a>
+{% endblock %}

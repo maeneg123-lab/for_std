@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}чат с {{ name }}{% endblock %}
+
+{% block content %}
+<h1>чат с {{ name }}</h1>
+<div id="messages" style="height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; text-align: left;"></div>
+
+        <form id="send-form">
+            <!-- Скрытое поле с ID чата (передается из Jinja2) -->
+            <input type="hidden" id="chat-id" value="{{ chatId }}">
+
+            <textarea id="text-input" placeholder="Сообщение..." rows="2" required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+<a class="button" href="/"><button>назад</button></a>
+<script>
+    async function loadMessages() {
+        const chatId = {{ chatId }};
+        const response = await fetch(`/chat/get_chat/${chatId}`);
+        const messages = await response.json();
+
+        const container = document.getElementById('messages');
+        container.innerHTML = '';
+
+        messages.forEach(msg => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '10px';
+            // time может быть пустым, поэтому просто не выводим его, если он пуст
+            const timeStr = msg.time ? `(${msg.time})` : '';
+            div.innerHTML = `<strong>${msg.user}</strong> ${timeStr}: ${msg.text}`;
+            container.appendChild(div);
+        });
+
+        container.scrollTop = container.scrollHeight;
+    }
+
+    document.getElementById('send-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const chatId = {{ chatId }};
+        const text = document.getElementById('text-input').value;
+
+        const formData = new FormData();
+        formData.append('chat_id', chatId);
+        formData.append('text', text);
+
+        await fetch('/chat/send', { method: 'POST', body: formData });
+
+        document.getElementById('text-input').value = '';
+        loadMessages();
+    });
+
+    loadMessages();
+    setInterval(loadMessages, 2000);
+</script>
+{% endblock %}

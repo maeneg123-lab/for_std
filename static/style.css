@@ -1,0 +1,236 @@
+body {
+    background-color: #FFFFFF;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; <-- ЛУЧШЕ УБРАТЬ, чтобы контент шел сверху вниз */
+    min-height: 100vh; /* <-- ГЛАВНОЕ ИЗМЕНЕНИЕ */
+    margin: 0;
+    padding: 40px 20px; /* Отступы от краев экрана */
+    box-sizing: border-box;
+    font-size: 18px; /* Было 16px, стало 18px (чуть крупнее) */
+    line-height: 1.6; /* Межстрочный интервал для читаемости */
+}
+
+.service {
+    background-color: #FFFFFF;
+    align-items: stretch;
+    margin-bottom: 10px
+    display: flex;
+    flex-direction: column; /* Элементы идут друг под другом */
+    align-items: center;    /* Центрируем всё по горизонтали */
+    gap: 0px;              /* Расстояние между карточкой и "тест" */
+    width: 100%;
+    max-width: 800px;       /* Ограничиваем ширину, чтобы не растягивалось */
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.services {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 25px; /* Закругленные углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+    gap: 20px;              /* Расстояние между карточкой и "тест" */
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    min-height: 100px;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.card {
+    /* 5. Делаем блок на всю ширину и задаем высоту */
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 25px; /* Закругленные углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.index_page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    gap: 50px;
+    border-radius: 15px;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.block-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;   /* Картинка заполняет блок, не искажаясь */
+    border-radius: 15px; /* Закругленные углы */
+    display: block;      /* Убирает лишний отступ снизу */
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+    cursor: pointer;
+    box-sizing: border-box;
+    appearance: none; /* Убирает стандартную стрелку браузера (опционально) */
+}
+
+select:focus {
+    outline: none;
+    border-color: #1E3A8A; /* Синяя рамка при клике */
+}
+
+input {
+    width: 100%;
+    padding: 12px; /* Отступы внутри поля */
+    margin-bottom: 15px; /* <--- ВАЖНО: отступ снизу от каждого поля */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    font-size: 16px;
+}
+
+#inputs-container {
+    display: flex;
+    flex-direction: column; /* Выстраиваем поля в колонку (друг под другом) */
+    gap: 10px;              /* Добавляем отступ между полями */
+    width: 100%;            /* Контейнер занимает всю ширину карточки */
+    margin-bottom: 15px;    /* Отступ снизу от контейнера */
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: black;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: black;
+}
+
+button {
+    background-color: #1E3A8A;
+    color: white;
+    border: none;
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-del {
+    background-color: red;
+    color: white; /* <--- ТЕКСТ ДОЛЖЕН БЫТЬ БЕЛЫМ (или черным) */
+    border: none;
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-del:hover {
+    background-color: #DC2626;
+    color: white;
+}
+
+.header {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 25px; /* Закругленные углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+    gap: 350px;              /* Расстояние между карточкой и "тест" */
+    display: flex;
+    flex-direction: row;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+button:hover {
+    background-color: #0056b3; /* Цвет при наведении */
+}
+
+/* --- Стили для шапки --- */
+.site-header {
+    position: absolute; /* Отрываем от потока и кладем поверх картинки */
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Логотип слева, меню справа */
+    align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    z-index: 10; /* Чтобы шапка была выше затемнения и текста */
+
+    /* Полупрозрачный фон для читаемости (по желанию) */
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px); /* Эффект стекла (опционально) */
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #60a5fa; /* Голубой при наведении */
+}
+
+.unbord {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    margin-top: 20px; /* Отступ от верхней карточки */
+    width: 100%;
+    max-width: 800px; /* Чтобы не был слишком широким */
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Создаем анимацию (набор кадров) */
+@keyframes slideUp {
+    from {
+        opacity: 0; /* Начинаем с полной прозрачности */
+        transform: translateY(30px); /* Смещаем карточку вниз на 30px */
+    }
+    to {
+        opacity: 1; /* Заканчиваем полной непрозрачностью */
+        transform: translateY(0); /* Возвращаем на место */
+    }
+}
+
+@media (max-width: 768px) {
+    .services {
+        flex-direction: column; /* Картинка сверху, текст снизу */
+        gap: 20px;              /* Маленький отступ для телефона */
+        padding: 15px;
+    }
+}

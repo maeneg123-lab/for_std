@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ worker }} {{ name }}{% endblock %}
+
+{% block content %}
+<a class="button" href="/"><button>назад</button></a>
+<img src="{{ url }}" width="100%" height="400" alt="" class="block-image"/>
+<h1>{{ name }}</h1>
+<a href="/add_kor_std/{{ res.ID }}" class="button"><button>добавить в избранное</button></a>
+<a href="/wriitenchat/{{ kok }}" class="button"><button>написать</button></a>
+<h1>портфолио проектов</h1>
+{% for i in res %}
+<a class="link" href="/project/{{ i.ID }}">
+    <h1>{{ i.Name }}</h1>
+</a>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}чаты{% endblock %}
+
+{% block content %}
+<h1>список чатов</h1>
+<div class="service">
+    {% for i in chats %}
+        <a class="link" href="/wriitenchat/{{ i.koky }}">{{ i.Name }}</a>
+    {% endfor %}
+</div>
+<a class="button" href="/"><button>назад</button></a>
+{% endblock %}

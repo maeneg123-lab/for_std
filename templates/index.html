@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}главная{% endblock %}
+
+{% block content %}
+<header class="site-header">
+    <div class="logo">ГЛАВНАЯ</div>
+    <nav class="nav-menu">
+        {% if result == "default" %}
+            <a href="/regis">регистрация</a>
+            <a href="/log">вход</a>
+        {% elif result == "success" %}
+            <a href="/lk">личный кабинет</a>
+            <a href="/isb">избранное</a>
+            <a href="/chats_list">чаты</a>
+        {% endif %}
+    </nav>
+</header>
+<br><br><br><br>
+<h1>найди своего стажера!</h1>
+<div class="service">
+    {% for i in std %}
+    <a href="/block_std/{{ i.ID }}">
+        <h1>{{ i.Name }}</h1>
+        <img src="{{ i.url }}" width="300px" height="100%" alt="" style="border-radius: 15px;"/>
+        <h3>{{ i.worker }}</h3>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

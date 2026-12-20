@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}авторизация{% endblock %}
+
+{% block content %}
+<h1>вход</h1>
+<h1>{{ res }}</h1>
+<form action="/logindef" method="post">
+    <input type="text" name="name" placeholder="введите имя" required>
+    <input type="text" name="password" placeholder="введите пороль" required>
+    <button type="submit">войти</button>
+</form>
+<a class="button" href="/"><button>назад</button></a>
+{% endblock %}

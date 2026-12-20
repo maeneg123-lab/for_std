@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}добавление проекта в портфолио{% endblock %}
+
+{% block content %}
+<h1>добавление проекта в портфолио</h1>
+<h1>{{ res }}</h1>
+<form action="/add_block_def" method="post" id="myForm">
+            <input type="text" name="block_name" placeholder="введите название проекта" required>
+            <input type="text" name="block_opt" placeholder="введите описание проекта" required>
+    <!-- Контейнер, куда будут добавляться поля -->
+    <div id="inputs-container">
+        <input type="text" name="item" placeholder="Введите функцию" required>
+        <input type="text" name="val" placeholder="Введите опсание функции" required>
+    </div>
+
+    <!-- Кнопка для добавления нового поля (type="button", чтобы не отправлять форму) -->
+    <button type="button" onclick="addInput()">+ Добавить поле</button>
+
+    <br><br>
+    <!-- Кнопка отправки формы -->
+    <button type="submit">Отправить</button>
+</form>
+<a class="button" href="/lk"><button>назад</button></a>
+<script>
+function addInput() {
+    const container = document.getElementById('inputs-container');
+
+    // Создаем первое поле (item)
+    const newInput = document.createElement('input');
+    newInput.type = 'text';
+    newInput.name = 'item';
+    newInput.placeholder = 'Введите функцию';
+    newInput.required = true;
+    container.appendChild(newInput);
+
+    // Создаем второе поле (val) с ДРУГИМ именем переменной
+    const newInputVal = document.createElement('input'); // <--- ИСПРАВЛЕНО
+    newInputVal.type = 'text';
+    newInputVal.name = 'val';
+    newInputVal.placeholder = 'Введите опсание функции';
+    newInputVal.required = true;
+    container.appendChild(newInputVal);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}личный кабинет{% endblock %}
+
+{% block content %}
+<h1>личный кабинет</h1>
+{% if typ == "std" %}
+<h1>портфолио</h1>
+<a href="add_block" class="button"><button>добавить проект в портфолио</button></a>
+{% else %}
+<h1>настройки</h1>
+{% endif %}
+<br><br><br><br>
+<a class="button" href="/"><button>в меню</button></a>
+<br><br><br><br>
+<br><br><br><br>
+<a class="button-del" href="/leave_acc"><button class="button-del">выйти из аккаунта</button></a>
+{% endblock %}

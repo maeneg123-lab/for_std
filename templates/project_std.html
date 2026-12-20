@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}проект {{ res.Name }}{% endblock %}
+
+{% block content %}
+<h1>проект {{ res.Name }}</h1>
+<h3>описание: {{ res.opt }}</h3>
+<h1>функции</h1>
+{% for i, a in res.func.items() %}
+<h1>{{ i }}</h1>
+<h3>{{ a }}</h3>
+{% endfor %}
+<a class="button" href="/"><button>в меню</button></a>
+{% endblock %}
