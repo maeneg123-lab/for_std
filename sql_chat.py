@@ -1,7 +1,7 @@
 import sqlite3
 import json
 
-con = sqlite3.connect("for_st_chet_test3.db")
+con = sqlite3.connect("for_st_chet_test5.db")
 c = con.cursor()
 
 c.execute("""CREATE TABLE IF NOT EXISTS std_chat(
@@ -18,6 +18,12 @@ def test_chat(koky):
     if row:
         return row[0]
     else:
+        result = [koky[1], koky[0]]
+        c.execute("""SELECT ID FROM std_chat WHERE koy = ?""", (json.dumps(result, ensure_ascii=False),))
+        row = c.fetchone()
+        print(row)
+        if row:
+            return row[0]
         return False
 
 def add_chat(koky, name):

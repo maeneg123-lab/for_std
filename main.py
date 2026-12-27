@@ -64,17 +64,15 @@ async def read_root(request: Request):
 
 @app.get("/wriitenchat/{koky}", response_class=HTMLResponse)
 async def read_root(request: Request, koky: str):
-    print("1")
     result_test = test_chat([request.cookies.get("test_for_std"), koky])
     if result_test == False:
-        print("2")
         res = add_chat([request.cookies.get("test_for_std"), koky], get_name(koky))
         name = get_name(koky)
         if res == True:
             return templates.TemplateResponse(request=request, name="chat.html", context={"chatId" : res, "name" : name})
     else:
-        print("3")
         name = get_name(koky)
+        print(result_test)
         return templates.TemplateResponse(request=request, name="chat.html", context={"chatId": result_test, "name": name})
 
 @app.get("/chat/get_chat/{chat_id}")
@@ -84,6 +82,7 @@ async def read_root(request: Request, chat_id: int):
     for i in res:
         for a, b in i.items():
             result.append({"user" : get_name(a), "text" : b})
+    print(result)
     return JSONResponse(result)
 
 @app.post("/chat/send", response_class=HTMLResponse)
